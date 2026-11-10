@@ -39,7 +39,8 @@ export const sections: SectionConfig[] = [
   {
     id: 'stats',
     number: 2,
-    enabled: true,
+    // Hidden for now ("The numbers"); set to true to show it again.
+    enabled: false,
     note: {
       es: 'Cifras reales de octubre de TikTok + Instagram, calculadas a partir de la sección 5.',
       id: 'Angka asli bulan Oktober dari TikTok + Instagram, dihitung dari bagian 5.',

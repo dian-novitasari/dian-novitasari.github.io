@@ -6,17 +6,20 @@ import { ExternalLink } from '../components/ExternalLink'
 import { Photo } from '../components/Photo'
 import { Section } from '../components/Section'
 import { SocialIcon } from '../components/SocialIcon'
-import { asset, compact, percent } from '../lib/format'
+import { asset } from '../lib/format'
 import { useSettings } from '../lib/settings'
-import { totals } from '../lib/totals'
+// Quick stats next to the social links are hidden for now. To show them again,
+// uncomment this block, the <dl> below, and add `lang` back to useSettings().
+// import { compact, percent } from '../lib/format'
+// import { totals } from '../lib/totals'
 
 export function Hero({ config }: { config: SectionConfig }) {
-  const { t, lang } = useSettings()
-  const quick = [
-    { value: compact(totals.followers, lang), label: ui.heroStats.followers },
-    { value: compact(totals.viewsMonth, lang), label: ui.heroStats.views },
-    { value: percent(totals.engagementRate, lang), label: ui.heroStats.engagement },
-  ]
+  const { t } = useSettings()
+  // const quick = [
+  //   { value: compact(totals.followers, lang), label: ui.heroStats.followers },
+  //   { value: compact(totals.viewsMonth, lang), label: ui.heroStats.views },
+  //   { value: percent(totals.engagementRate, lang), label: ui.heroStats.engagement },
+  // ]
 
   return (
     <Section config={config} className="hero-bg overflow-hidden pt-21 md:pt-36">
@@ -56,6 +59,7 @@ export function Hero({ config }: { config: SectionConfig }) {
                 </li>
               ))}
             </ul>
+            {/* Quick stats, hidden for now (see the note at the top of this file).
             <dl className="flex gap-6">
               {quick.map((q, i) => (
                 <div key={i} className="flex flex-col-reverse">
@@ -64,6 +68,7 @@ export function Hero({ config }: { config: SectionConfig }) {
                 </div>
               ))}
             </dl>
+            */}
           </div>
         </div>
         <div className="relative order-1 -mx-4 sm:-mx-6 md:order-2 md:mx-0">
